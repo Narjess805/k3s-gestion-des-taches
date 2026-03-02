@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📋 Task Manager</h1>
+      <p>Organize your tasks efficiently</p>
+    </header>
+
+    <div class="form-container">
+      <h2>Add New Task</h2>
+      <form id="task-form">
+        <div class="form-group">
+          <input type="text" id="title" placeholder="Task title" required>
+        </div>
+        <div class="form-group">
+          <input type="text" id="description" placeholder="Task description">
+        </div>
+        <button type="button" id="add-btn" class="btn-primary">Add Task</button>
+      </form>
+    </div>
+
+    <div class="tasks-container">
+      <h2>Your Tasks</h2>
+      <div id="tasks" class="tasks-list"></div>
+      <div id="empty-state" class="empty-state">
+        <p>No tasks yet. Add one to get started! 🚀</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
