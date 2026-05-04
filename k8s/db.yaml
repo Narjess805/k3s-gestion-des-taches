@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+  namespace: dockercompose
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+    spec:
+      containers:
+      - name: db
+        image: postgres:13
+        env:
+        - name: POSTGRES_USER
+          value: root
+        - name: POSTGRES_PASSWORD
+          value: root
+        - name: POSTGRES_DB
+          value: mydb
+        ports:
+        - containerPort: 5432
+
+        #  IMPORTANT (montage volume)
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: db-storage
+
+      #  Lien avec PVC
+      volumes:
+      - name: db-storage
+        persistentVolumeClaim:
+          claimName: db-pvc
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db-service
+  namespace: dockercompose
+spec:
+  selector:
+    app: db
+  ports:
+    - port: 5432
+      targetPort: 5432

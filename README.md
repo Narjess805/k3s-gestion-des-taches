@@ -68,7 +68,53 @@ A complete three-tier web application for managing tasks, built with modern DevO
    http://localhost:8080
    ```
 
-## 📁 Project Structure
+## � Kubernetes Deployment
+
+### Prerequisites
+- Kubernetes cluster (e.g., Minikube, Docker Desktop with Kubernetes, or cloud provider)
+- kubectl configured
+- Docker registry access (if using private images)
+
+### Build and Push Images
+Before deploying to Kubernetes, build and push the Docker images:
+
+```bash
+# Build backend image
+cd backend
+docker build -t your-registry/backend:latest .
+docker push your-registry/backend:latest
+
+# Build frontend image
+cd ../frontend
+docker build -t your-registry/frontend:latest .
+docker push your-registry/frontend:latest
+
+# Note: Database uses public postgres:15-alpine image
+```
+
+### Deploy to Kubernetes
+1. **Apply the manifests:**
+   ```bash
+   kubectl apply -f k8s/
+   ```
+
+2. **Check deployment status:**
+   ```bash
+   kubectl get pods -n dockercompose
+   kubectl get services -n dockercompose
+   kubectl get ingress -n dockercompose
+   ```
+
+3. **Access the application:**
+   - If using Minikube: `minikube service frontend -n dockercompose`
+   - If using Ingress: Access via the configured host (default: localhost)
+
+### Cleanup
+```bash
+kubectl delete namespace dockercompose
+```
+
+## �📁 Project Structure
 
 ```
 dockercompose/
@@ -86,6 +132,17 @@ dockercompose/
 │   └── .dockerignore
 ├── database/
 │   └── init.sql                # PostgreSQL initialization script
+├── k8s/
+│   ├── namespace.yaml          # Kubernetes namespace
+│   ├── configmap-db.yaml       # Database initialization config
+│   ├── pvc.yaml                # Persistent volume claim
+│   ├── deployment-db.yaml      # Database deployment
+│   ├── service-db.yaml         # Database service
+│   ├── deployment-backend.yaml # Backend deployment
+│   ├── service-backend.yaml    # Backend service
+│   ├── deployment-frontend.yaml# Frontend deployment
+│   ├── service-frontend.yaml   # Frontend service
+│   └── ingress.yaml            # Ingress for external access
 ├── docker-compose.yml          # Service orchestration
 ├── .env                        # Database credentials (gitignored)
 ├── .env.example                # Template for .env
@@ -102,6 +159,7 @@ dockercompose/
 | **Backend** | Node.js, Express, CORS | 18-alpine |
 | **Database** | PostgreSQL | 15-alpine |
 | **Orchestration** | Docker Compose | 3.8+ |
+| **Kubernetes** | Deployments, Services, Ingress | - |
 
 ## 📚 API Endpoints
 
@@ -370,3 +428,5 @@ Created by **Narjess805** for Docker Compose DevOps Lab
 **Last updated:** March 2, 2026  
 **Status:** ✅ All services running and tested
 
+#   d e p l y e m e n t - k u b e r n e t s -  
+ 
