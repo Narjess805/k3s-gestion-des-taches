@@ -429,4 +429,5 @@ Created by **Narjess805** for Docker Compose DevOps Lab
 **Status:** ✅ All services running and tested
 
 #   d e p l y e m e n t - k u b e r n e t s -  
+ #   k 3 s - g e s t i o n - d e s - t a c h e s  
  
